@@ -2,7 +2,7 @@
 
 > AI-powered SOC investigation and incident-analysis platform that correlates security logs, investigates suspicious activity with an LLM agent, maps evidence to MITRE ATT&CK, integrates an ML-based intrusion detection service, and generates analyst-ready incident reports.
 
-**Portfolio / Educational Security Project** Ã¢â‚¬â€ built around synthetic attack scenarios and human-in-the-loop incident review.
+**Portfolio / Educational Security Project** - built around synthetic attack scenarios and human-in-the-loop incident review.
 
 ## Overview
 
@@ -193,7 +193,7 @@ ui/          Streamlit dashboard
 Important settings in `.env`:
 
 - `OPENROUTER_API_KEY`
-- `OPENROUTER_PROVIDER` Ã¢â‚¬â€ leave blank for OpenRouter routing
+- `OPENROUTER_PROVIDER` - leave blank for OpenRouter routing
 - `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`
 - `ALLOWED_LOG_ROOTS`
 - `MAX_LOG_FILE_BYTES`
