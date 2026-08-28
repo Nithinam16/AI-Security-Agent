@@ -181,7 +181,7 @@ agent/       LLM agent, tools, prompts, deterministic grounding
 ai-ids/      ML IDS service and training pipeline
 api/         FastAPI endpoints and pipeline orchestration
 correlator/  Sliding-window and graph correlation
- db/         SQLAlchemy models/session factory
+db/          SQLAlchemy models/session factory
 log_parser/  Syslog, Windows, JSON, and Elastic adapters
 reporter/    Escaped HTML + PDF report generation
 tests/       Automated pytest suite
