@@ -1,9 +1,32 @@
 # AI Security Agent
 
-AI Security Agent is a local SOC investigation prototype that ingests security
-logs, correlates related activity, uses an LLM to draft incident analysis, and
-generates structured PDF reports for analyst review. The repository also
-contains a separate ML IDS API for classifying network-flow feature vectors.
+> AI-powered SOC investigation and incident-analysis platform that correlates security logs, investigates suspicious activity with an LLM agent, maps evidence to MITRE ATT&CK, integrates an ML-based intrusion detection service, and generates analyst-ready incident reports.
+
+**Portfolio / Educational Security Project** Ã¢â‚¬â€ built around synthetic attack scenarios and human-in-the-loop incident review.
+
+## Overview
+
+AI Security Agent simulates a modern Security Operations Center investigation workflow.
+
+The platform ingests security telemetry, normalizes and correlates related events, uses an AI investigation agent to retrieve supporting evidence, grounds critical findings against persisted event data, extracts indicators of compromise, maps observed behavior to MITRE ATT&CK, assigns incident priority, and generates structured PDF reports for analyst review.
+
+A separate XGBoost-based IDS service provides machine-learning classification of network-flow features and can consume Suricata alerts through Redis.
+
+### Highlights
+
+- AI-assisted SOC investigation using **LangGraph + OpenRouter**
+- Security event ingestion from **Syslog, Windows Events, JSON, and Elasticsearch**
+- Sliding-window and graph-assisted **event correlation**
+- Evidence-grounded incident analysis to reduce unsupported AI claims
+- **MITRE ATT&CK** technique mapping
+- Automated IOC extraction
+- Human-in-the-loop review for high-priority incidents
+- **XGBoost / ONNX** machine-learning IDS
+- Automated **PDF incident reporting**
+- Streamlit SOC analyst dashboard
+- Dockerized infrastructure with **FastAPI, PostgreSQL, Redis, Elasticsearch, and Kibana**
+- Six synthetic attack scenarios covering SSH compromise, lateral movement, web exploitation, ransomware, reconnaissance, and Windows AD activity
+- **35 automated tests passing**
 
 ## What It Includes
 
@@ -36,6 +59,60 @@ The `/classify` bridge only reports a positive IDS classification when live
 Redis/Suricata evidence exists for the requested IP. It does **not** invent a
 flow feature vector. Direct ML inference requires real features through
 `/predict` or `/predict/batch`.
+
+## Portfolio Demonstration
+
+### Example AI Security Agent Report
+
+![AI Security Agent Incident Report](docs/screenshots/incident-report.png)
+
+The repository includes six synthetic attack scenarios that exercise different parts of the investigation pipeline.
+
+| Scenario | Simulated Activity |
+| --- | --- |
+| SSH Compromise | Brute-force attempts, successful login, privilege escalation, payload execution, and cron persistence |
+| Lateral Movement | Internal movement followed by simulated data-exfiltration activity |
+| Web Exploitation | SQL injection followed by web-shell / remote-command execution behavior |
+| Ransomware | Suspicious file and execution activity representing a ransomware-style incident |
+| Reconnaissance | Port-scanning and reconnaissance activity |
+| Windows AD Attack | Winlogbeat-style Windows events representing Active Directory attack behavior |
+
+All demo fixtures use synthetic data and RFC documentation IP ranges.
+
+### Example Investigation Result
+
+For the SSH compromise scenario, the pipeline identifies:
+
+- 12 failed SSH authentication attempts
+- 1 successful SSH login
+- privilege escalation through `sudo`
+- payload download and execution
+- cron-based persistence
+- IOC extraction for the source IP and malicious file paths
+- P1 incident classification requiring human analyst review
+
+The resulting MITRE ATT&CK mapping includes:
+
+| Tactic | Technique |
+| --- | --- |
+| Credential Access | T1110.001 - Password Guessing |
+| Initial Access | T1078.001 - Valid Accounts: Local Account |
+| Privilege Escalation | T1548.003 - Sudo and Sudo Caching |
+| Execution | T1059.004 - Unix Shell |
+| Persistence | T1053.003 - Scheduled Task/Job: Cron |
+| Command and Control | T1105 - Ingress Tool Transfer |
+
+The PDF report presents the correlated timeline, indicators of compromise, ATT&CK techniques, evidence-based priority reasoning, and recommended analyst actions.
+
+### Validation
+
+The current project test suite passes:
+
+```text
+35 passed
+```
+
+Validation covers parsing, correlation, API schemas, ingestion, report-generation security, and agent-analysis safeguards.
 
 ## Quick Start
 
@@ -116,7 +193,7 @@ ui/          Streamlit dashboard
 Important settings in `.env`:
 
 - `OPENROUTER_API_KEY`
-- `OPENROUTER_PROVIDER` — leave blank for OpenRouter routing
+- `OPENROUTER_PROVIDER` Ã¢â‚¬â€ leave blank for OpenRouter routing
 - `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`
 - `ALLOWED_LOG_ROOTS`
 - `MAX_LOG_FILE_BYTES`
