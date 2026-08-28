@@ -1,0 +1,16 @@
+Jun 14 05:00:01 fileserver syslog[8001]: CIFS: user=guest authenticated to share=\\FILESERVER\finance
+Jun 14 05:00:05 fileserver kernel[8002]: vfs_open: /mnt/shares/finance/Q1_report.xlsx opened by pid=9001 uid=1005
+Jun 14 05:00:06 fileserver kernel[8003]: vfs_open: /mnt/shares/finance/Q1_report.xlsx.encrypted renamed by pid=9001
+Jun 14 05:00:07 fileserver kernel[8004]: vfs_open: /mnt/shares/finance/Q2_report.xlsx opened by pid=9001 uid=1005
+Jun 14 05:00:08 fileserver kernel[8005]: vfs_open: /mnt/shares/finance/Q2_report.xlsx.encrypted renamed by pid=9001
+Jun 14 05:00:09 fileserver kernel[8006]: vfs_open: /mnt/shares/hr/employee_db.xlsx opened by pid=9001 uid=1005
+Jun 14 05:00:10 fileserver kernel[8007]: vfs_open: /mnt/shares/hr/employee_db.xlsx.encrypted renamed by pid=9001
+Jun 14 05:00:11 fileserver kernel[8008]: vfs_open: /mnt/shares/legal/contracts.docx opened by pid=9001 uid=1005
+Jun 14 05:00:12 fileserver kernel[8009]: vfs_open: /mnt/shares/legal/contracts.docx.encrypted renamed by pid=9001
+Jun 14 05:00:13 fileserver bash[9001]: RANSOM_NOTE: HOW_TO_DECRYPT.txt written to /mnt/shares/finance/
+Jun 14 05:00:14 fileserver bash[9002]: RANSOM_NOTE: HOW_TO_DECRYPT.txt written to /mnt/shares/hr/
+Jun 14 05:00:15 fileserver bash[9003]: RANSOM_NOTE: HOW_TO_DECRYPT.txt written to /mnt/shares/legal/
+Jun 14 05:00:20 fileserver syslog[9010]: vssadmin: shadow copies deleted by pid=9001 (volume shadow copy wiped)
+Jun 14 05:00:25 fileserver syslog[9011]: wevtutil: Windows Event Log cleared by pid=9001
+Jun 14 05:00:30 fileserver syslog[9020]: net stop: Windows Backup service stopped by pid=9001
+Jun 14 05:00:31 fileserver syslog[9021]: sc delete: "WinDefend" service disabled by pid=9001

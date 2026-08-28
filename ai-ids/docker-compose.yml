@@ -1,0 +1,57 @@
+services:
+
+  ids-api:
+    build: .
+    container_name: ids_api
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      - PYTHONUNBUFFERED=1
+    depends_on:
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c",
+             "import httpx; httpx.get('http://localhost:8000/health').raise_for_status()"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  redis:
+    image: redis:7-alpine
+    container_name: ids_redis
+    ports:
+      - "127.0.0.1:6379:6379"
+    command: redis-server --save 60 1 --loglevel warning
+    volumes:
+      - redis_data:/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  suricata-bridge:
+    build:
+      context: .
+      dockerfile: Dockerfile.bridge
+    container_name: ids_bridge
+    environment:
+      - API_URL=http://ids-api:8000
+      - REDIS_URL=redis://redis:6379
+      - EVE_PATH=/var/log/suricata/eve.json
+    volumes:
+      - /var/log/suricata:/var/log/suricata:ro
+    depends_on:
+      ids-api:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+    profiles:
+      - bridge   # only start with: docker compose --profile bridge up
+
+volumes:
+  redis_data:

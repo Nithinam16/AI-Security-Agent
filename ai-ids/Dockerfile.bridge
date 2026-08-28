@@ -1,0 +1,16 @@
+FROM python:3.11-slim
+
+RUN groupadd -r ids && useradd -r -g ids -d /app -s /sbin/nologin ids
+WORKDIR /app
+
+RUN pip install --no-cache-dir httpx redis
+
+COPY suricata_bridge.py .
+RUN chown -R ids:ids /app
+
+USER ids
+
+CMD ["python", "suricata_bridge.py", \
+     "--eve", "/var/log/suricata/eve.json", \
+     "--api", "http://ids-api:8000", \
+     "--redis", "redis://redis:6379"]

@@ -1,0 +1,17 @@
+Jun 14 06:00:01 corp-gw firewall[10001]: BLOCK SRC=198.51.100.40 DST=10.0.0.1 PROTO=TCP DPT=22 SYN
+Jun 14 06:00:01 corp-gw firewall[10002]: BLOCK SRC=198.51.100.40 DST=10.0.0.1 PROTO=TCP DPT=23 SYN
+Jun 14 06:00:01 corp-gw firewall[10003]: BLOCK SRC=198.51.100.40 DST=10.0.0.1 PROTO=TCP DPT=80 SYN
+Jun 14 06:00:01 corp-gw firewall[10004]: BLOCK SRC=198.51.100.40 DST=10.0.0.1 PROTO=TCP DPT=443 SYN
+Jun 14 06:00:01 corp-gw firewall[10005]: BLOCK SRC=198.51.100.40 DST=10.0.0.1 PROTO=TCP DPT=3306 SYN
+Jun 14 06:00:01 corp-gw firewall[10006]: BLOCK SRC=198.51.100.40 DST=10.0.0.1 PROTO=TCP DPT=5432 SYN
+Jun 14 06:00:01 corp-gw firewall[10007]: BLOCK SRC=198.51.100.40 DST=10.0.0.1 PROTO=TCP DPT=6379 SYN
+Jun 14 06:00:01 corp-gw firewall[10008]: BLOCK SRC=198.51.100.40 DST=10.0.0.1 PROTO=TCP DPT=8080 SYN
+Jun 14 06:00:01 corp-gw firewall[10009]: ALLOW SRC=198.51.100.40 DST=10.0.0.1 PROTO=TCP DPT=8080 SYN
+Jun 14 06:00:05 corp-gw firewall[10010]: BLOCK SRC=198.51.100.40 DST=10.0.0.2 PROTO=TCP DPT=22 SYN
+Jun 14 06:00:05 corp-gw firewall[10011]: BLOCK SRC=198.51.100.40 DST=10.0.0.2 PROTO=TCP DPT=3389 SYN
+Jun 14 06:00:05 corp-gw firewall[10012]: ALLOW SRC=198.51.100.40 DST=10.0.0.2 PROTO=TCP DPT=3389 SYN
+Jun 14 06:00:10 corp-gw firewall[10013]: BLOCK SRC=198.51.100.40 DST=10.0.0.3 PROTO=TCP DPT=445 SYN
+Jun 14 06:00:10 corp-gw firewall[10014]: ALLOW SRC=198.51.100.40 DST=10.0.0.3 PROTO=TCP DPT=445 SYN
+Jun 14 06:00:12 corp-gw syslog[10020]: Port scan detected: 198.51.100.40 scanned 65535 ports on 10.0.0.1 in 12 seconds (Nmap signature)
+Jun 14 06:00:15 corp-gw syslog[10021]: Port scan detected: 198.51.100.40 scanned 65535 ports on 10.0.0.2 in 10 seconds (Nmap signature)
+Jun 14 06:00:18 corp-gw syslog[10022]: Port scan detected: 198.51.100.40 scanned 65535 ports on 10.0.0.3 in 8 seconds (Masscan signature)

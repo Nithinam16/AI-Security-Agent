@@ -1,0 +1,12 @@
+.git
+.venv
+ai-ids/venv
+ai-ids/mlruns
+ai-ids/data/raw
+__pycache__
+*.pyc
+reports
+ai_agent.db
+.env
+*.bak
+*.pdf

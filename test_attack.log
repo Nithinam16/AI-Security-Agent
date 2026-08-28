@@ -1,0 +1,11 @@
+Oct 14 10:15:01 server sshd[1234]: Failed password for root from 192.168.1.100 port 22 ssh2
+Oct 14 10:15:02 server sshd[1235]: Failed password for root from 192.168.1.100 port 22 ssh2
+Oct 14 10:15:03 server sshd[1236]: Failed password for root from 192.168.1.100 port 22 ssh2
+Oct 14 10:15:04 server sshd[1237]: Failed password for root from 192.168.1.100 port 22 ssh2
+Oct 14 10:15:05 server sshd[1238]: Failed password for root from 192.168.1.100 port 22 ssh2
+Oct 14 10:15:06 server sshd[1239]: Failed password for root from 192.168.1.100 port 22 ssh2
+Oct 14 10:15:07 server sshd[1240]: Failed password for root from 192.168.1.100 port 22 ssh2
+Oct 14 10:15:08 server sshd[1241]: Failed password for root from 192.168.1.100 port 22 ssh2
+Oct 14 10:15:09 server sshd[1242]: Accepted password for root from 192.168.1.100 port 22 ssh2
+Oct 14 10:15:15 server sudo[1250]: root : TTY=pts/0 ; PWD=/root ; USER=root ; COMMAND=/bin/bash
+Oct 14 10:16:00 server sshd[1260]: Accepted password for admin from 192.168.1.105 port 22 ssh2

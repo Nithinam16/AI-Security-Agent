@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Incident Report â€” {{ data.case_id }}</title>
+<style>
+  @page { size: Letter; margin: 14mm 15mm; }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 10pt;
+    color: #1a1a2e;
+    background: #fff;
+    padding: 0;
+  }
+
+  /* â”€â”€ Header â”€â”€ */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 3px solid #e63946;
+    padding-bottom: 16px;
+    margin-bottom: 16px;
+  }
+  .header h1 { font-size: 22pt; font-weight: 700; color: #e63946; }
+  .header .meta { text-align: right; font-size: 9pt; color: #555; }
+  .header .meta strong { display: block; font-size: 10pt; color: #1a1a2e; }
+
+  /* â”€â”€ Priority badge â”€â”€ */
+  .priority-badge {
+    display: inline-block;
+    padding: 4px 16px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 13pt;
+    color: #fff;
+    margin-bottom: 12px;
+  }
+  .p0 { background: #e63946; }
+  .p1 { background: #f4722b; }
+  .p2 { background: #f9a825; color: #333; }
+  .p3 { background: #2e7d32; }
+
+  /* â”€â”€ Review banner â”€â”€ */
+  .review-banner {
+    background: #fff3cd;
+    border-left: 5px solid #f9a825;
+    padding: 10px 16px;
+    margin-bottom: 12px;
+    font-weight: 600;
+    font-size: 10pt;
+  }
+
+  /* â”€â”€ Section headings â”€â”€ */
+  h2 {
+    font-size: 13pt;
+    font-weight: 700;
+    color: #e63946;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 4px;
+    margin: 16px 0 8px;
+  }
+
+  /* â”€â”€ Exec summary â”€â”€ */
+  .exec-summary { line-height: 1.7; background: #f8f9fa; padding: 14px; border-radius: 6px; }
+
+  /* â”€â”€ Tables â”€â”€ */
+  table { width: 100%; border-collapse: collapse; margin-bottom: 6px; font-size: 9pt; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; page-break-inside: avoid; }
+  h2 { break-after: avoid; page-break-after: avoid; }
+  th { background: #1a1a2e; color: #fff; padding: 6px 8px; text-align: left; font-weight: 600; }
+  td { padding: 5px 8px; border-bottom: 1px solid #e9ecef; vertical-align: top; }
+  tr:nth-child(even) td { background: #f8f9fa; }
+
+  /* â”€â”€ IOC chips â”€â”€ */
+  .ioc-type { background: #e9ecef; border-radius: 3px; padding: 1px 6px; font-size: 9pt; font-weight: 600; }
+
+  /* â”€â”€ TTP confidence bar â”€â”€ */
+  .conf-bar {
+    display: inline-block;
+    height: 8px;
+    background: #2e7d32;
+    border-radius: 4px;
+    vertical-align: middle;
+    margin-right: 6px;
+  }
+  .conf-low { background: #f9a825; }
+
+  /* â”€â”€ Recommendations â”€â”€ */
+  .rec-list { list-style: none; }
+  .rec-list li { padding: 4px 0 4px 20px; position: relative; border-bottom: 1px solid #f0f0f0; }
+  .rec-list li::before { content: "â†’"; position: absolute; left: 0; color: #e63946; font-weight: 700; }
+
+  /* â”€â”€ Footer â”€â”€ */
+  .footer {
+    margin-top: 20px;
+    padding-top: 12px;
+    border-top: 1px solid #ddd;
+    font-size: 9pt;
+    color: #888;
+    text-align: center;
+  }
+
+  /* â”€â”€ Disclaimer â”€â”€ */
+  .disclaimer {
+    background: #fff3cd;
+    border: 1px solid #f9a825;
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin-top: 20px;
+    font-size: 9.5pt;
+  }
+</style>
+</head>
+<body>
+
+<!-- â”€â”€ Header â”€â”€ -->
+<div class="header">
+  <div>
+    <h1>Incident Report</h1>
+    <div style="font-size:9pt;color:#555;margin-top:4px;">AI Security Agent - Automated Analysis</div>
+  </div>
+  <div class="meta">
+    <strong>Case ID</strong>{{ data.case_id }}<br>
+    <strong>Generated</strong>{{ data.generated_at }}<br>
+    <strong>SYNTHETIC DEMO</strong>
+  </div>
+</div>
+
+<!-- â”€â”€ Priority â”€â”€ -->
+<div>
+  <span class="priority-badge {{ data.priority | lower }}">{{ data.priority }}</span>
+</div>
+
+{% if data.requires_human_review %}
+<div class="review-banner">
+  {% if data.priority == "P0" or data.priority == "P1" %}
+  HUMAN REVIEW REQUIRED - {{ data.priority }} confirmed compromise.
+  This automated analysis must be verified by a security analyst before
+  response actions are implemented.
+  {% else %}
+  HUMAN REVIEW REQUIRED - This automated analysis triggered a review gate.
+  Verify the supporting evidence before response actions are implemented.
+  {% endif %}
+</div>
+{% endif %}
+
+<!-- â”€â”€ Section 1: Executive Summary â”€â”€ -->
+<h2>1. Executive Summary</h2>
+<div class="exec-summary">{{ data.executive_summary }}</div>
+
+<!-- â”€â”€ Section 2: Attack Timeline â”€â”€ -->
+<h2>2. Attack Timeline</h2>
+{% if data.attack_timeline %}
+<table>
+  <thead><tr><th>Timestamp (UTC)</th><th>Event</th><th>Source IP</th><th>Host</th></tr></thead>
+  <tbody>
+  {% for entry in data.attack_timeline %}
+  <tr>
+    <td style="white-space:nowrap;font-family:monospace;font-size:9pt;">{{ entry.timestamp }}</td>
+    <td>{{ entry.event }}</td>
+    <td style="font-family:monospace;font-size:9pt;">{{ entry.source_ip or 'â€”' }}</td>
+    <td style="font-family:monospace;font-size:9pt;">{{ entry.host or 'â€”' }}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p style="color:#888;font-style:italic;">No timeline events extracted.</p>
+{% endif %}
+
+<!-- â”€â”€ Section 3: Indicators of Compromise â”€â”€ -->
+<h2>3. Indicators of Compromise (IOCs)</h2>
+{% if data.iocs %}
+<table>
+  <thead><tr><th>Type</th><th>Value</th><th>Frequency</th></tr></thead>
+  <tbody>
+  {% for ioc in data.iocs %}
+  <tr>
+    <td><span class="ioc-type">{{ ioc.type }}</span></td>
+    <td style="font-family:monospace;font-size:9.5pt;">{{ ioc.value }}</td>
+    <td>{{ ioc.frequency }}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p style="color:#888;font-style:italic;">No IOCs extracted â€” manual review required.</p>
+{% endif %}
+
+<!-- â”€â”€ Section 4: MITRE ATT&CK Mapping â”€â”€ -->
+<h2>4. MITRE ATT&CK TTP Mapping</h2>
+{% if data.mitre_attack %}
+<table>
+  <thead><tr><th>Tactic</th><th>Technique ID</th><th>Technique</th><th>Confidence</th></tr></thead>
+  <tbody>
+  {% for ttp in data.mitre_attack %}
+  <tr>
+    <td>{{ ttp.tactic }}</td>
+    <td style="font-family:monospace;font-weight:600;">{{ ttp.technique_id }}</td>
+    <td>{{ ttp.technique_name }}</td>
+    <td>
+      <span class="conf-bar {% if ttp.confidence < 0.7 %}conf-low{% endif %}"
+            style="width:{{ (ttp.confidence * 60)|int }}px;"></span>
+      {{ (ttp.confidence * 100)|int }}%
+      {% if ttp.get('low_confidence') %}<em style="color:#f9a825;font-size:9pt;">(low)</em>{% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p style="color:#888;font-style:italic;">No MITRE ATT&CK mappings identified.</p>
+{% endif %}
+
+{% if data.ids_classifications %}
+<h2>IDS Classifications</h2>
+<table>
+  <thead><tr><th>Observed Entity</th><th>Predicted Class</th><th>Confidence</th></tr></thead>
+  <tbody>
+  {% for cls in data.ids_classifications %}
+  <tr>
+    <td style="font-family:monospace;">{{ cls.host }}</td>
+    <td style="font-weight:600;">{{ cls.predicted_class }}</td>
+    <td>{{ (cls.confidence * 100)|int }}%</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+
+<!-- â”€â”€ Section 5: Recommendations â”€â”€ -->
+<h2>5. Recommendations</h2>
+<p style="font-size:9.5pt;color:#555;margin-bottom:8px;">{{ data.severity_reasoning }}</p>
+{% if data.recommendations %}
+<ul class="rec-list">
+  {% for rec in data.recommendations %}
+  <li>{{ rec }}</li>
+  {% endfor %}
+</ul>
+{% endif %}
+
+{% if data.requires_human_review %}
+<div class="disclaimer">
+  <strong>Analyst Review Required:</strong>
+  {% if data.priority == "P0" or data.priority == "P1" %}
+  This automated analysis requires human review because the incident is
+  classified as a {{ data.priority }} confirmed compromise. Recommendations
+  must be verified by a qualified security analyst before response actions
+  are implemented.
+  {% else %}
+  This report was flagged by the automated review policy. Recommendations
+  should be verified by a qualified security analyst before response actions
+  are implemented.
+  {% endif %}
+</div>
+{% endif %}
+
+<!-- â”€â”€ Footer â”€â”€ -->
+<div class="footer">
+  Generated by AI Security Agent &nbsp;|&nbsp; Case {{ data.case_id }} &nbsp;|&nbsp; {{ data.generated_at }}
+  &nbsp;|&nbsp; <strong>PORTFOLIO / EDUCATIONAL USE</strong>
+</div>
+
+</body>
+</html>
