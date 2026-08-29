@@ -62,7 +62,13 @@ flow feature vector. Direct ML inference requires real features through
 
 ## Portfolio Demonstration
 
-### Example AI Security Agent Report
+### AI Security Agent Dashboard
+
+![AI Security Agent Dashboard](docs/screenshots/ai-security-agent-dashboard.png)
+
+The dashboard provides real-time visibility into service health, incident priorities, analyst-review requirements, live alert queues, and generated reports.
+
+### Example AI Security Agent Incident Report
 
 ![AI Security Agent Incident Report](docs/screenshots/incident-report.png)
 

@@ -67,9 +67,30 @@ def load_incidents(limit: int = 20) -> pd.DataFrame:
     engine = get_engine()
     try:
         df = pd.read_sql(
-            f"SELECT incident_id, first_seen, last_seen, event_count, "
-            f"source_ips, hosts, priority, status "
-            f"FROM incidents ORDER BY first_seen DESC LIMIT {limit}",
+            f"""
+            SELECT
+                i.incident_id,
+                i.first_seen,
+                i.last_seen,
+                i.event_count,
+                i.source_ips,
+                i.hosts,
+                COALESCE(
+                    i.priority,
+                    (
+                        SELECT r.priority
+                        FROM reports r
+                        WHERE r.incident_id = i.incident_id
+                          AND r.priority IS NOT NULL
+                        ORDER BY r.generated_at DESC
+                        LIMIT 1
+                    )
+                ) AS priority,
+                i.status
+            FROM incidents i
+            ORDER BY i.first_seen DESC
+            LIMIT {limit}
+            """,
             engine,
         )
         return df
@@ -162,13 +183,37 @@ with queue_col:
                    "P2": "priority-p2", "P3": "priority-p3"}.get(p or "", "")
             return f'<span class="{cls}">{p or "—"}</span>'
 
+        display_df = (
+            incidents_df[
+                [
+                    "incident_id",
+                    "priority",
+                    "first_seen",
+                    "event_count",
+                    "status",
+                ]
+            ]
+            .rename(
+                columns={
+                    "incident_id": "Incident",
+                    "priority": "Priority",
+                    "first_seen": "First Seen",
+                    "event_count": "Events",
+                    "status": "Status",
+                }
+            )
+            .copy()
+        )
+
+        display_df["Priority"] = display_df["Priority"].apply(
+            _priority_badge
+        )
+
         st.markdown(
-            incidents_df[["incident_id", "priority", "first_seen", "event_count", "status"]]
-            .rename(columns={
-                "incident_id": "Incident", "priority": "Priority",
-                "first_seen": "First Seen", "event_count": "Events", "status": "Status"
-            })
-            .to_html(escape=False, index=False),
+            display_df.to_html(
+                escape=False,
+                index=False,
+            ),
             unsafe_allow_html=True,
         )
     else:
